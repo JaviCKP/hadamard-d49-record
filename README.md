@@ -19,16 +19,16 @@ Requires only standard Python 3 (no NumPy, no external packages; uses exact frac
 python verify_d49.py
 ```
 
-The official `leaps-in-bounds` witness file (submitted in [daniel-munro/leaps-in-bounds#991](https://github.com/daniel-munro/leaps-in-bounds/pull/991)) is in:
+The official `leaps-in-bounds` witness file (verified and merged in [daniel-munro/leaps-in-bounds#991](https://github.com/daniel-munro/leaps-in-bounds/pull/991)) is in:
 `certificates/hadamard-maxdet/hadamard-maxdet-49-lower-105x12pow23x2pow48.yml`
 
 ![D(49) verified world record](d49_record_visual.png)
 
 ---
 
-## Exact 3-Line Algebraic Construction
+## Exact 3-Line Algebraic Construction (Separate 105 Witness)
 
-Although the witness was first discovered via warm-started iterated local search (compiled x64 C# Sherman–Morrison tabu + exact 4×4 Laplace submatrix ruin-and-recreate), post-hoc auditing revealed a clean deterministic move from the 2026-12-27 order-49 witness (`102 * 12^23 * 2^48`):
+The certificate matrix in this repository was discovered via warm-started iterated local search (compiled x64 C# Sherman–Morrison tabu + exact 4×4 Laplace submatrix ruin-and-recreate), eliminating all off-diagonal Gram entries of magnitude 9 on both sides (`max |M M^T| = 7`, `max |M^T M| = 5`). Separately, post-hoc auditing revealed a clean deterministic 2-step construction from the 2026-12-27 order-49 witness (`102 * 12^23 * 2^48`) that produces another witness hitting the exact same `105 * 12^23 * 2^48` determinant:
 
 1. Select rows `R = (42, 43, 44, 48)` (0-indexed). Across all 49 columns, the columnwise product of these four rows is identically `-1`.
 2. Replace those four rows simultaneously with `Q * M[R, :]`, where `Q` is the orthogonal matrix:
@@ -39,7 +39,7 @@ Although the witness was first discovered via warm-started iterated local search
            [  1   1   1   1 ]
    ```
    Because every row of `2Q` has product `+1` and every source column has product `-1`, every output entry stays strictly in `{-1, +1}`, and orthogonality (`Q^T Q = I_4`) preserves `|det(M)|` identically.
-3. Flip the single corner entry `(48, 48)` from `+1` to `-1`. This multiplies `|det(M)|` by exactly `35/34`, yielding `105 * 12^23 * 2^48` and eliminating all 18 off-diagonal Gram entries of magnitude 9 (`max |M M^T| = 7`, `max |M^T M| = 5`).
+3. Flip the single corner entry `(48, 48)` from `+1` to `-1`. This multiplies `|det(M)|` by exactly `35/34`, yielding `105 * 12^23 * 2^48` and eliminating all magnitude-9 Gram entries (`max |M M^T| = 5`, `max |M^T M| = 7`).
 
 ---
 
